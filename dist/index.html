@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkSnap — Type-Safe URL Shortener</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="/assets/index-CvpTCqRz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BBGL7KlF.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-mark">⬡</span>
+        <span class="logo-text">LinkSnap</span>
+        <span class="logo-badge">TypeScript</span>
+      </div>
+      <p class="header-tagline">Type-safe URL shortener + analytics dashboard</p>
+    </div>
+  </header>
+
+  <main class="main-layout">
+
+    <!-- ── Stats ── -->
+    <section class="stats-grid" aria-label="Analytics overview">
+      <div class="stat-card">
+        <span class="stat-label">Total Links</span>
+        <strong class="stat-value" id="stat-total-links">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Clicks</span>
+        <strong class="stat-value" id="stat-total-clicks">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Active Today</span>
+        <strong class="stat-value" id="stat-active-today">—</strong>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Avg Clicks / Link</span>
+        <strong class="stat-value" id="stat-avg-clicks">—</strong>
+      </div>
+    </section>
+
+    <!-- ── Create ── -->
+    <section class="create-section">
+      <form id="shorten-form" novalidate aria-label="Shorten a URL">
+        <div class="form-row">
+          <div class="input-group input-group--url">
+            <label class="sr-only" for="url-input">Long URL</label>
+            <input
+              id="url-input"
+              type="url"
+              placeholder="https://your-long-url.com/paste/it/here"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="input-group input-group--code">
+            <label class="sr-only" for="custom-code-input">Custom short code (optional)</label>
+            <span class="input-prefix" aria-hidden="true">lnk.io/</span>
+            <input
+              id="custom-code-input"
+              type="text"
+              placeholder="custom-code"
+              autocomplete="off"
+              maxlength="20"
+            />
+          </div>
+          <button class="btn-shorten" type="submit">Shorten →</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" aria-live="polite"></p>
+      </form>
+      <div id="success-banner" class="success-banner" role="status" aria-live="polite">
+        ✓ Created: <span class="success-url"></span>
+      </div>
+    </section>
+
+    <!-- ── Dashboard ── -->
+    <section class="dashboard-section" aria-label="Links dashboard">
+      <div class="dashboard-toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <label class="sr-only" for="search-input">Search links</label>
+          <input id="search-input" type="search" placeholder="Search links…" />
+        </div>
+        <div id="sort-bar" class="sort-bar" role="group" aria-label="Sort order">
+          <button class="sort-btn" data-sort="newest"       aria-pressed="true">Newest</button>
+          <button class="sort-btn" data-sort="oldest"       aria-pressed="false">Oldest</button>
+          <button class="sort-btn" data-sort="most-clicked" aria-pressed="false">Most clicks</button>
+          <button class="sort-btn" data-sort="least-clicked" aria-pressed="false">Least clicks</button>
+        </div>
+      </div>
+
+      <div id="link-list" class="link-list" aria-label="Shortened links" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      All data stored locally · no server · no tracking ·
+      <span class="ts-note">// typed end-to-end with TypeScript</span>
+    </p>
+  </footer>
+
+</body>
+</html>
